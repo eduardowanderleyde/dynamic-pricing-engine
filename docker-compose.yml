@@ -1,0 +1,18 @@
+services:
+  pricing-api:
+    build: .
+    container_name: pricing-api
+    command: uvicorn src.api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "127.0.0.1:8020:8000"
+    restart: unless-stopped
+
+  pricing-dashboard:
+    build: .
+    container_name: pricing-dashboard
+    command: streamlit run src/dashboard/app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+    ports:
+      - "127.0.0.1:8520:8501"
+    depends_on:
+      - pricing-api
+    restart: unless-stopped
